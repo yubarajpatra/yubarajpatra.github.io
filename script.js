@@ -52,35 +52,6 @@
     }
   }
 
-  /* morphing gold shape behind the portrait */
-  var blob = d.getElementById('blob');
-  if (blob) {
-    var N = 8, cx = 200, cy = 240;
-    var rand = function () { return 0.78 + Math.random() * 0.3; };
-    var cur = [], to = [];
-    for (var i = 0; i < N; i++) { cur.push(1); to.push(rand()); }
-    function path(r) {
-      var pts = r.map(function (k, i) {
-        var a = (i / N) * Math.PI * 2;
-        return [cx + Math.cos(a) * 190 * k, cy + Math.sin(a) * 225 * k];
-      });
-      var n = pts.length, p = 'M' + ((pts[0][0] + pts[n - 1][0]) / 2) + ',' + ((pts[0][1] + pts[n - 1][1]) / 2);
-      for (var j = 0; j < n; j++) {
-        var a = pts[j], b = pts[(j + 1) % n];
-        p += ' Q' + a[0] + ',' + a[1] + ' ' + (a[0] + b[0]) / 2 + ',' + (a[1] + b[1]) / 2;
-      }
-      return p + 'Z';
-    }
-    blob.setAttribute('d', path(cur));
-    if (!reduce) {
-      var last = 0;
-      (function loop(t) {
-        if (t - last > 3200) { to = to.map(rand); last = t; }
-        cur = cur.map(function (v, i) { return v + (to[i] - v) * 0.012; });
-        blob.setAttribute('d', path(cur));
-        requestAnimationFrame(loop);
-      })(0);
-    }
-  }
+
 
 })();
